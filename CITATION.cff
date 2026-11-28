@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "local-agent-evals: evaluating local LLMs and agents in Brazilian Portuguese on consumer hardware"
+type: software
+authors:
+  - family-names: "Silveira"
+    given-names: "Victor"
+    alias: "victorssilveira"
+repository-code: "https://github.com/victorssilveira/local-agent-evals"
+url: "https://github.com/victorssilveira/local-agent-evals"
+license: Apache-2.0
+date-released: "2026-11-30"
