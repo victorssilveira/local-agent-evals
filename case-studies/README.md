@@ -36,5 +36,6 @@ Confidence labels:
 | 15 | Measure the path that fails: speech-to-text hung for a minute on noise *(in progress)* | Multimodal | draft |
 | 16 | "It fits in VRAM" is not "it works with a long prompt" *(in progress)* | Inference | draft |
 | 17 | Thinking longer bought one thing at a time, and always cost latency *(in progress)* | Decision | draft |
+| 18 | The comparison's common setting was not production's: same runtime, same cache type, 32 tok/s in October and 1.7 in December *(in progress)* | Inference | draft |
 
 Tests that were run and recorded but have no full case yet are in other-tests.md *(in progress)*.
