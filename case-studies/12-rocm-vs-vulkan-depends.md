@@ -97,3 +97,10 @@ And when a result contradicts a recorded limit (here, "the card cannot reach 35 
 - Agent scenarios are one run each: the 4-of-5 vs 5-of-5 difference on the server is a direction.
 - The reason the 26B model prefill collapses under Vulkan was not isolated.
 - In October, temperatures were measured in other sessions; the 8 November 2×2 logged the hotspot (94 °C peak) but did not vary it.
+
+## Update (December 2026)
+
+A cache-size ladder on 5 Dec, on the production runtime version with the Vulkan backend forced only in the test process, closed the question this case left open for long contexts ([case 21](21-kv-quantization-mattered-only-when-it-changed-the-fit.md)).
+With an 8-bit KV cache and 64K allocated, the primary model generated 74 / 64 / 58 tokens/s (short prompt / ~29K / ~58K in the cache) and the 26B model 62 / 53 / 48; on ROCm the night before, the 26B model gave 8.9 tokens/s at 60K.
+On the agent's own path, the Vulkan backend also failed less often with HTTP 500 (3 in 100 against 7 in 40 on ROCm, measured on different days; see [case 20](20-the-http-500-was-the-network-stack.md)).
+The production runtime still runs on ROCm: the switch was left to the owner as a recorded decision, with a few days of real use before it.
