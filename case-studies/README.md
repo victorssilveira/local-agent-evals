@@ -36,7 +36,7 @@ Confidence labels:
 | 15 | Measure the path that fails: speech-to-text hung for a minute on noise *(in progress)* | Multimodal | draft |
 | 16 | "It fits in VRAM" is not "it works with a long prompt" *(in progress)* | Inference | draft |
 | 17 | Thinking longer bought one thing at a time, and always cost latency *(in progress)* | Decision | draft |
-| 18 | The comparison's common setting was not production's: same runtime, same cache type, 32 tok/s in October and 1.7 in December *(in progress)* | Inference | draft |
+| 18 | [Read the runner's log before choosing the variable: the flash-attention switch changed nothing, and the 60K slowdown followed GPU memory](18-read-the-runner-log-before-choosing-the-variable.md) | Inference | draft |
 | 19 | [One good run is not the model's speed: 39 tok/s at 60K in the morning, 7.9 in the afternoon, same setup](19-one-good-run-is-not-the-models-speed.md) | Inference | draft |
 | 20 | [The HTTP 500 was the local network stack, not the inference server](20-the-http-500-was-the-network-stack.md) | Inference | draft |
 | 21 | [Quantizing the KV cache only mattered when it changed what fit in GPU memory](21-kv-quantization-mattered-only-when-it-changed-the-fit.md) | Inference | draft |
