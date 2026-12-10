@@ -32,7 +32,7 @@ Generation in tokens/s with 64K allocated, short prompt / ~29K / ~58K in the cac
 |---|---|---|---|---|
 | `gpt-oss:20b`, Ollama Vulkan | 74 / 64 / 58 | 73 / 31 / 20 | 74 / 65 / (call failed) | 0.2 GB |
 | Gemma 26B, Ollama Vulkan | 62 / 53 / 48 | 71 / 29 / over 300 s | 53 / 48 / 45 | ~1 GB |
-| 26B hybrid MoE, `llama-server` | 52 / 45 / 41 | 51 / 25 / 17 | not run | 1.3 GB |
+| 26B hybrid MoE, `llama-server` | 52 / 45 / 41 | 51 / 25 / 17 | 52 / 46 / 42 (8 Dec) | 1.3 GB |
 | Dense 27B, Ollama Vulkan | 9.6 / 7.1 / 5.7 | 7.7 / 4.3 / 2.9 | not run | 3.2 GB |
 
 - At 16K and 32K, 16-bit and 8-bit gave the same speed on every model (for example Gemma at 32K: 68 / 59 / 58 in 8-bit and 79 / 68 / 65 in 16-bit).
@@ -40,6 +40,9 @@ Generation in tokens/s with 64K allocated, short prompt / ~29K / ~58K in the cac
 - 4-bit never beat 8-bit where 8-bit already fit.
 - With a short prompt every cache type gave the same speed: the difference only shows when the cache is full.
 - Allocating 128K on the hybrid model cut its speed in half already at ~58K in the cache: allocation alone costs memory.
+- A follow-up on 8 Dec ran the hybrid model with a 4-bit cache: at 128K it generated 52 / 42 / 37 tokens/s (short / ~58K / ~114K), about 2.2 times the 17 of the 8-bit cache, while still spilling about 1.2 GB into system memory.
+  So the effect tracks how much spills, not a clean fit/no-fit switch.
+- 4-bit was not free: reading a ~57K prompt took 50 s against 41 s with the 8-bit cache, on the same model and context.
 - The test stopped four times on its memory guard, each time on a cell that spilled several gigabytes into system memory.
 
 Predictions: of six, one was confirmed, three refuted, one mixed and one not measured. The most confident refuted one assumed the primary model fit in all three cache types at 64K.
@@ -61,3 +64,6 @@ Choose the KV cache type by what fits at the context you actually allocate, and 
 - On Vulkan, the shared-memory counter does not map to slowdown as cleanly as on ROCm (Gemma showed ~1 GB at every size and stayed fast).
 - Two runtime versions were involved for the models not in the production runtime; 128K was measured on one model only.
 - The 4-bit cell of the primary model lost its full-cache call to a network fault unrelated to the cache ([case 20](20-the-http-500-was-the-network-stack.md)).
+- The 16-bit cliff of the primary model did not reproduce on 8 Dec: with 128K allocated, 16-bit gave 55 / 45 / 37 tokens/s with little spill, where the 5 Dec ladder had 20 at ~58K with 64K allocated.
+  The two runs cannot be reconciled with the data recorded (untested guesses: another process holding GPU memory on 5 Dec, or a different flash-attention mode), so "16-bit stopped fitting on every model" is solid for the other three models and an open question for this one.
+- The 8 Dec numbers come from another day; compare them with the 5 Dec table as a direction, not to the decimal.
