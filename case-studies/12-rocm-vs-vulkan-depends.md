@@ -104,3 +104,14 @@ A cache-size ladder on 5 Dec, on the production runtime version with the Vulkan 
 With an 8-bit KV cache and 64K allocated, the primary model generated 74 / 64 / 58 tokens/s (short prompt / ~29K / ~58K in the cache) and the 26B model 62 / 53 / 48; on ROCm the night before, the 26B model gave 8.9 tokens/s at 60K.
 On the agent's own path, the Vulkan backend also failed less often with HTTP 500 (3 in 100 against 7 in 40 on ROCm, measured on different days; see [case 20](20-the-http-500-was-the-network-stack.md)).
 The production runtime still runs on ROCm: the switch was left to the owner as a recorded decision, with a few days of real use before it.
+
+### Agent behavior on both backends (10–11 Dec)
+
+A pre-registered behavior window ran `gpt-oss:20b` on the same runtime version with Vulkan and with ROCm, on the agent-limits suite, the coding bench and the decision bench.
+Speed did not decide it; behavior did, and it went the other way from the throughput numbers above:
+- On the agent-limits suite, the Vulkan arm hit HTTP 500 in 9 to 13 of 24 tasks per round (against 1 on ROCm) and took 23–28 minutes per round against 15.
+- On the coding bench, the Vulkan arm looped on one shell challenge for the full 30-minute budget in both rounds at temperature 0 (47 of 52 checks in 32 minutes), while ROCm solved it in 14 seconds (51 of 52 in 3 minutes).
+- On the decision bench the two tied (precision 0.919 on the destructive-command gate).
+
+By the criterion fixed before the run (Vulkan must not lose on any axis), the switch was not proposed without a confirmation round.
+
