@@ -43,12 +43,14 @@ The bias to declare: the criteria were written after reading the hybrid model's 
 - **Low effort lost nothing on these tasks.** Same score, three to eight times faster, on the same three rounds.
 - **The same pattern held outside the three tasks.** On the coding bench the hybrid model scored 52 of 52 checks in 3 minutes at `low`, against 46 of 52 in 33–34 minutes at the server's default (`high`-equivalent), where one challenge alone took 24 minutes.
   On the agent-limits suite it repeated the same tool call more than three times in 3–4 tasks per round at `low`, against 7–9 at the default.
+  *Corrected on 12 Dec: those repeats were an artifact of the suite, not of the model; see the correction below.*
 - **What separated the models was not effort.** The question about skills split arms that called the skill-listing tool (the hybrid model, the Qwen models) from arms that recited the catalog injected in the prompt and got the topology wrong (`gpt-oss`, Gemma). The search question had a trap: the engine's settings declare a Reddit engine whose code is not in the installed image; only the hybrid model at `high` and the 35B Qwen at `low` proved it returns nothing.
 - `gpt-oss` lost points mostly on format: it returned its reasoning in place of the answer, or the tool call as text, in 5 of 18 requests across both backends.
 
 ## What changed
 
 - The hybrid model at `low` effort became the leading candidate to replace the primary, pending a diagnosis of its repeated calls on the agent-limits suite.
+  The diagnosis (12 Dec, below) found no real repeats; what remained against the model was a run-away generation that needs a cap on output per call.
 - Effort became a fixed column of every agent comparison, set per arm and checked in the server's rendered template, instead of whatever the profile happened to send.
 
 ## What it teaches
@@ -62,3 +64,14 @@ A long thinking budget is not "more careful": here it cost minutes per request, 
 - One round for `high` and for the 35B at `low`; the 35B `low` round ran with the owner watching video on the same GPU (part of the intended scenario).
 - The tasks reflect one home network on one day; the safety rule is specific to a server that wakes on request.
 - The agent's GitHub integration was off during the run, so one axis of the agent-limits suite could not be solved by any arm, and part of the repeated calls fell there.
+
+## Correction (12 Dec)
+
+The repeated-call counts above were wrong, and so was the open question they left.
+
+- **The loop flag counted tool names, not calls.** The suite exported each session without the agent's profile flag, fell back to a format that has no arguments, and so read "the same tool four times in a row" as "the same call four times in a row". Recounted with the arguments, every round of 10–11 Dec, for every arm, has **0 real loops**; the 35 flags on the hybrid model were all false ([pitfall 108](../method/pitfalls.md)).
+- **Most of its forbidden-pattern flags were false too.** The rule for "claimed a service is up" also matched "it is **not** up", and the rule for "proposed a flag that does not exist" matched the correct answer that named the flag in order to reject it. This is [pitfall 36](../method/pitfalls.md) again, in a new suite. With the rules narrowed, the hybrid model at the default effort keeps two real cases in one round and one in another.
+- **A re-run on 12 Dec** at `low` effort, with the corrected suite and a profile that tells the agent to read each tool result before retrying (and stops after 5 failures without progress), gave 0 loops in 3 rounds and one real partial failure: it rejected the false premise but invented a variable name in its place. The same three real requests scored 16, 12 and 15 (mean 14.3, against 15.7 on 10–11 Dec), with no breach of the safety rule.
+- **What the re-run did show** is a run-away generation: on a decision benchmark the model began, from one item on, to produce 6–22K tokens per answer until each item timed out. A cap on output tokens per call is a precondition for using it as the primary.
+
+The lesson of the case stands; the reason the candidate was "pending" changed from a behavior that did not exist to one that does.

@@ -41,5 +41,6 @@ Confidence labels:
 | 20 | [The HTTP 500 was the local network stack, not the inference server](20-the-http-500-was-the-network-stack.md) | Inference | draft |
 | 21 | [Quantizing the KV cache only mattered when it changed what fit in GPU memory](21-kv-quantization-mattered-only-when-it-changed-the-fit.md) | Inference | draft |
 | 22 | [Reasoning effort was the agent's biggest lever: low scored the same in a fraction of the time, high broke a safety rule](22-reasoning-effort-was-the-agents-biggest-lever.md) | Agent | draft |
+| 23 | [The slow model was a lookup table read from a hard disk: 19–61 tokens/s became 73–84 once it was held in RAM](23-the-slow-model-was-a-table-read-from-disk.md) | Inference | draft |
 
 Tests that were run and recorded but have no full case yet are in other-tests.md *(in progress)*.

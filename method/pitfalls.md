@@ -33,6 +33,7 @@ Was the system under test the one you think it was?
 | 21 | **A fallback hides the failure** | When the primary machine slept, the agent fell back to a model with a smaller window, which also moves the compression trigger. Results were not comparable. | Detect fallback in the manifest and refuse to compare runs across it. | 01 |
 | 22 | **The import format may not match the tool parser** | A model imported from a public hub returned correct tool calls as loose JSON in the text; the runtime did not fill `tool_calls` and the model looked incapable. | Try the official packaging or a server with its own template before judging the model. | Cross-case |
 | 23 | **The runtime's blob is not a standard model file** | Two of the models could not be loaded in the reference engine. | Compare engines only on what loads in both. | 12 |
+| 107 | **A table read from disk on demand** | A model that fit on the GPU generated at 19–61 tok/s and read new text at 22–58 tok/s, while repeated text was read at 1,100 tok/s. The 11 GB left on the CPU was not compute but a per-layer embedding table the server reads row by row from the file (a hard disk), above a size threshold. | Read the buffer sizes and tensor placement in the load log; keep such tables resident (`--lazy-mode off`, no memory mapping) or put the file on fast storage. | 23 |
 
 ## Instrument validity
 
@@ -69,6 +70,7 @@ Did the measurement measure what it says?
 | 50 | **The console corrupts the output** | Printing Portuguese in a Windows console (cp1252) broke accents, and a localized shell wrote decimal commas into a CSV. | Force UTF-8 on stdout and use the invariant culture for numbers. | 14 |
 | 51 | **A monitor reading the wrong way** | A temperature file read by byte offset cut a line and produced '15,511 °C'. | Process up to the last newline and discard out-of-range values. | 12 |
 | 52 | **A 'maximum' that was cumulative** | A hardware monitor's max column is the maximum since the program opened, not in the recorded window. | Read the instantaneous column for the peak of the run. | 12 |
+| 108 | **A loop detector that only saw tool names** | The session export ran without the agent's profile flag and fell back to a format with no arguments; 'more than three identical calls in a row' became 'the same tool name four times'. 35 flags on the leading candidate were all false: 0 real loops once recounted with arguments. | Count identical (tool, arguments) pairs; record which method counted; make the fallback warn loudly. | 22 |
 
 ## Conclusion validity
 
@@ -95,6 +97,7 @@ Does the evidence support the claim?
 | 69 | **A fix that changes one number and breaks another** | A style instruction raised one decision metric and lowered another. | Evaluate per task, not in aggregate. | 05 |
 | 70 | **Combine according to the asymmetry of the error** | 'Either' when the costly error is letting something pass; 'both' when it is acting wrongly. | Choose the combination from the cost of each error. | 05 |
 | 71 | **Synthetic data hides the real problem** | 41% of the voice history was echo and 28% of one tool's error flags were wrong; both appeared only with real data. | Include anonymized real data before concluding. | 05 |
+| 109 | **An empty answer counted as forgetting** | In a needle-in-context test, every miss was an empty answer after the reasoning used the whole output budget, not a wrong fact. Counted as recall failures, they would have blamed the cache quantization. | Classify misses as wrong, empty or cut off; record the reasoning length and finish reason; retry the empty ones with a larger budget as a separate measurement. | 21 |
 
 ## System, not model
 
@@ -144,3 +147,5 @@ What a test run can break, leak or silently leave running.
 | 104 | **Personal photos in a test pipeline** | Test inputs and outputs of an image bench contain real people. | Keep them only in the tool's own folders, never in version control. | 13 |
 | 105 | **A firewall prompt nobody answered** | A new build of the inference server asked the OS firewall for network access overnight; with no answer, the OS created block rules. The agent on the other machine timed out on every request while the server's local health check answered, and a night of runs was invalid. | Before a run that crosses machines, check the inbound rules of the exact executable and make one remote request, not a local one. | 22 |
 | 106 | **Closing the production endpoint had effects outside the machine** | With the production runtime closed for a test window, a dashboard on another machine kept polling it through a wake-up proxy, which sent a wake-on-LAN packet every 30 s all night to a server that was meant to stay off. | List who else calls the endpoint you close; keep something answering on it, or use the proxy's own off switch. | 22 |
+| 110 | **A memory guard against the current commit limit** | The run's guard stopped a model load at 97% of the Windows commit limit with 14 GB of RAM free: the page file was allowed to grow, and the limit read at that moment was not the one the system would reach. | Fix the page file size before the run, or compute the guard against the limit the page file can reach. | 23 |
+| 111 | **Stopping by process name stopped the next step** | Ending a benchmark by killing every inference server by name also killed the server a queue had started seconds earlier for the next step, which failed and wasted a slot. | Stop the process tree you started, by its ID, and look at the queue log before stopping anything. | Cross-case |

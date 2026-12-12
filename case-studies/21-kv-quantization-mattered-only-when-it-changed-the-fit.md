@@ -67,3 +67,23 @@ Choose the KV cache type by what fits at the context you actually allocate, and 
 - The 16-bit cliff of the primary model did not reproduce on 8 Dec: with 128K allocated, 16-bit gave 55 / 45 / 37 tokens/s with little spill, where the 5 Dec ladder had 20 at ~58K with 64K allocated.
   The two runs cannot be reconciled with the data recorded (untested guesses: another process holding GPU memory on 5 Dec, or a different flash-attention mode), so "16-bit stopped fitting on every model" is solid for the other three models and an open question for this one.
 - The 8 Dec numbers come from another day; compare them with the 5 Dec table as a direction, not to the decimal.
+
+## Follow-up (12 Dec): did quantizing the cache make the model forget?
+
+Speed was only half the question; the other half was whether a 4-bit or 8-bit cache loses facts in the middle of a long context.
+The hybrid model was given a haystack filling 85% of the allocated context, with 12 questions planted in it: 8 literal facts at depths from 5% to 95%, 3 chained ones (a vault points to a room, the room to the color of its door), and 1 fact corrected later in the text, where only the correction counts.
+Reasoning effort `low`, temperature 0, 1,024 output tokens per answer.
+
+| Context | 16-bit | 8-bit | 4-bit |
+|---|---|---|---|
+| 8K (control) | 12 / 12 | — | — |
+| 32K | 10 / 12 | 12 / 12 | 12 / 12 |
+| 64K | 12 / 12 | 12 / 12 | 12 / 12 |
+| 128K | 12 / 12 | 11 / 12 | 11 / 12 |
+
+- **No miss was a wrong or stale fact.** All four were empty answers: the reasoning used the whole output budget (about 2,000–2,800 characters) before answering. None followed the cache type, and one was in the 16-bit cell ([pitfall 109](../method/pitfalls.md)).
+- **The corrected fact was always given in its corrected form** whenever the model answered.
+- **256K was not run.** The speed ladder on the same day put generation under 35 tokens/s above about half of a 256K context with a 4-bit cache (and below that from the start with 8-bit), outside the speed the agent needs, so recall there would not change the decision.
+- Prompt reading at 128K ran at 138–150 tokens/s in this test against about 460 in the speed ladder for the same configuration, with more of the cache spilled into system memory (1.1–1.2 GB against 0.45). The cause was not isolated.
+
+Within the range where the model is fast enough to use, quantizing the cache did not cost recall; the open question is the output budget, not the cache.
