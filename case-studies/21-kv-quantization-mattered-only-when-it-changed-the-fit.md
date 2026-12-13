@@ -86,4 +86,6 @@ Reasoning effort `low`, temperature 0, 1,024 output tokens per answer.
 - **256K was not run.** The speed ladder on the same day put generation under 35 tokens/s above about half of a 256K context with a 4-bit cache (and below that from the start with 8-bit), outside the speed the agent needs, so recall there would not change the decision.
 - Prompt reading at 128K ran at 138–150 tokens/s in this test against about 460 in the speed ladder for the same configuration, with more of the cache spilled into system memory (1.1–1.2 GB against 0.45). The cause was not isolated.
 
-Within the range where the model is fast enough to use, quantizing the cache did not cost recall; the open question is the output budget, not the cache.
+- **The four empty answers were retried** with 4,096 and then 8,192 output tokens. Three came back correct using 124 to 385 tokens, less than the original cap: the same question at temperature 0 sometimes reasons at length and sometimes answers at once. The fourth never answered and filled the context.
+
+Within the range where the model is fast enough to use, quantizing the cache did not cost recall; the open problem is a reasoning run-away that a larger output budget does not reliably fix.

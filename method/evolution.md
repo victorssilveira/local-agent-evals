@@ -56,6 +56,12 @@ The lesson is that a rule written down does not run itself, which is the reason 
 The method did not explain the swing: Vulkan ran at about 74 tokens per second under both methods, against 36 on 4 October ([case 12](../case-studies/12-rocm-vs-vulkan-depends.md)).
 The driver, the length of the load and the temperature were not separated, so the cause remains open.
 
+## Phase 6 — Comparing candidates as the agent that will use them (December 2026)
+
+**What changed:** model choice moved from component benchmarks to the agent doing its real work, with a pass mark set in advance, and the instruments were audited before the models were blamed.
+A repeated-call flag turned out to count tool names ([case 24](../case-studies/24-the-loop-was-in-the-instrument.md)), a slow model turned out to be a table read from disk ([case 23](../case-studies/23-the-slow-model-was-a-table-read-from-disk.md)), and the model that was level on the behavior suite failed the real requests ([case 25](../case-studies/25-clean-on-the-limits-suite-and-failing-the-real-requests.md)).
+The single-labeler limit got a first tool: a page where the owner reads the two answers side by side without the model names.
+
 ## What to take from this
 
 | Observation | Where it shows |
