@@ -6,7 +6,7 @@ Results age as models and runtimes change; the method and the pitfalls do not.
 | File | Content | Status |
 |---|---|---|
 | [`protocol.md`](protocol.md) | Run manifest, pre-registration with a hash checked afterwards, positive and negative controls, blind labeling, end-to-end test with fake answers, confidence labels, failure rubric | draft |
-| [`pitfalls.md`](pitfalls.md) | 115 pitfalls, each with how it showed up, the fix and the case where it is told, in five groups: environment validity, instrument validity, conclusion validity, system-not-model, safety and operations | draft |
+| [`pitfalls.md`](pitfalls.md) | 116 pitfalls, each with how it showed up, the fix and the case where it is told, in five groups: environment validity, instrument validity, conclusion validity, system-not-model, safety and operations | draft |
 | [`evolution.md`](evolution.md) | How the method grew in five phases (June–November 2026): which rule was added after which mistake, and where discipline slipped even with the rule in place | draft |
 | [`documentation.md`](documentation.md) | How the lab notebook is organized (current state, how-tos, plans, dated records, architecture decisions) and the checker that catches drift | draft |
 

@@ -41,6 +41,18 @@ The export was fixed, the fallback now warns, every result records which method 
 - The two patterns were narrowed and tested against the correct answers that had tripped them.
 - [Case 22](22-reasoning-effort-was-the-agents-biggest-lever.md) carries a correction.
 
+## Correction (17 Dec): the repaired detector could not fire
+
+The fix described above did not work.
+The export carries each call twice, once as the request (name and arguments) and once as the tool's reply (name only), and the suite added both to the same list.
+The two alternate, so two neighbors are never identical and the flag could not be raised.
+The zero loops reported for the re-run of 12 Dec came from a detector that could only report zero.
+
+On 17 Dec the calls were recounted straight from the session stores, ignoring the replies: 689 sessions, covering the rounds of 10–11 Dec, the re-run of 12 Dec and a later comparison.
+There are **0 real loops**, and the longest run of identical calls is 2.
+The conclusions of this case hold; what was wrong is the claim that the suite could now detect a loop.
+The suite was fixed and checked with five identical calls, which now count as five and raise the flag.
+
 ## What it teaches
 
 A flag is a claim made by your code, and it needs the same verification as a claim made by a model.
