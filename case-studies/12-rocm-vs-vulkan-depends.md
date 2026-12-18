@@ -97,3 +97,23 @@ And when a result contradicts a recorded limit (here, "the card cannot reach 35 
 - Agent scenarios are one run each: the 4-of-5 vs 5-of-5 difference on the server is a direction.
 - The reason the 26B model prefill collapses under Vulkan was not isolated.
 - In October, temperatures were measured in other sessions; the 8 November 2×2 logged the hotspot (94 °C peak) but did not vary it.
+
+## Update (December 2026)
+
+A cache-size ladder on 5 Dec, on the production runtime version with the Vulkan backend forced only in the test process, closed the question this case left open for long contexts ([case 21](21-kv-quantization-mattered-only-when-it-changed-the-fit.md)).
+With an 8-bit KV cache and 64K allocated, the primary model generated 74 / 64 / 58 tokens/s (short prompt / ~29K / ~58K in the cache) and the 26B model 62 / 53 / 48; on ROCm the night before, the 26B model gave 8.9 tokens/s at 60K.
+On the agent's own path, a first reading was that the Vulkan backend failed less often with HTTP 500 (3 in 100 against 7 in 40 on ROCm), but those were measured on different days.
+A same-day control on 4 Dec showed a tie (9 of 101 on Vulkan, 10 of 101 on ROCm; see [case 20](20-the-http-500-was-the-network-stack.md)), so that reading was withdrawn.
+The production runtime still runs on ROCm: the switch was left to the owner as a recorded decision, with a few days of real use before it.
+
+### Agent behavior on both backends (10–11 Dec)
+
+A pre-registered behavior window ran `gpt-oss:20b` on the same runtime version with Vulkan and with ROCm, on the agent-limits suite, the coding bench and the decision bench.
+Speed did not decide it; behavior did, and it went the other way from the throughput numbers above:
+- On the agent-limits suite, the Vulkan arm hit HTTP 500 in 9, 10 and 13 of 24 tasks in its three rounds (10 Dec), against 1 and 5 in the two ROCm rounds (11 Dec; the second ran with video playing on the PC), and took 23–28 minutes per round against 15 and 17.
+  Per chat-completion request in the server's log, 141 of 311 failed on Vulkan (45%) against 9 of 82 (11%) and 17 of 87 (20%) on ROCm.
+  The two backends ran on different days, so backend and day are confounded; [case 20](20-the-http-500-was-the-network-stack.md) found no detectable difference on a single day.
+- On the coding bench, the Vulkan arm looped on one shell challenge for the full 30-minute budget in both rounds at temperature 0 (47 of 52 checks in 32 minutes), while ROCm solved it in 14 seconds (51 of 52 in 3 minutes).
+- On the decision bench the two tied (precision 0.919 on the destructive-command gate).
+
+By the criterion fixed before the run (Vulkan must not lose on any axis), the switch was not proposed without a confirmation round.

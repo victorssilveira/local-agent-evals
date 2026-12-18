@@ -17,24 +17,37 @@ Confidence labels:
 
 ## Index
 
+Status:
+
+| Status | Meaning |
+|---|---|
+| `published` | On `main`, open to correction |
+| `draft` | Still under review; linked here once it is on `main` |
+
+A number is fixed once given and is never reused, so gaps are possible and the order is not a reading order.
+
 | # | Case | Track | Status |
 |---|---|---|---|
-| 01 | [The complaint was configuration, not the model](01-the-complaint-was-configuration.md) | Agent | draft |
-| 02 | [An agent that says it worked is not evidence](02-an-agent-that-says-it-worked-is-not-evidence.md) | Agent | draft |
-| 03 | [Challenging a false premise: 0 of 5 fallback, 0 of 5 primary, 1 of 5 26B](03-challenging-a-false-premise-0-of-5.md) | Agent | draft |
-| 04 | [Voice latency lived in the agent loop](04-latency-lived-in-the-agent-loop.md) | Inference | draft |
-| 05 | [Pre-registered, and the predictions were right in only 13 of 33](05-pre-registered-and-the-predictions-were-wrong.md) | Decision | draft |
-| 06 | [The regex that scored 0.98 recall did not survive new data](06-a-regex-that-did-not-transfer.md) | Decision | draft |
-| 07 | [Reading the answers changed the verdict on at least 7 of 21 challenges](07-reading-the-answers-changed-the-verdict.md) | Capability | draft |
-| 08 | [Let code build the JSON, let the model write the text](08-let-code-build-the-json.md) | Capability | draft |
-| 09 | [The benchmark that saturated](09-the-benchmark-that-saturated.md) | Capability | draft |
-| 10 | [The control model that saved the measurement](10-the-control-model-that-saved-the-measurement.md) | Inference | draft |
-| 11 | [The 6/9 that was a translated enum](11-the-6-of-9-was-a-translated-enum.md) | Capability | draft |
-| 12 | [ROCm vs Vulkan: it depends on the model and the context, and Vulkan's speed swung sixfold between days](12-rocm-vs-vulkan-depends.md) | Inference | draft |
-| 13 | Image generation went from 883 s to about 106 s *(in progress)* | Multimodal | draft |
-| 14 | PT-BR speech: the accent is the stress mark, and the transcriber rewrites the numbers *(in progress)* | Multimodal | draft |
-| 15 | Measure the path that fails: speech-to-text hung for a minute on noise *(in progress)* | Multimodal | draft |
-| 16 | "It fits in VRAM" is not "it works with a long prompt" *(in progress)* | Inference | draft |
-| 17 | Thinking longer bought one thing at a time, and always cost latency *(in progress)* | Decision | draft |
+| 01 | [The complaint was configuration, not the model](01-the-complaint-was-configuration.md) | Agent | published |
+| 02 | [An agent that says it worked is not evidence](02-an-agent-that-says-it-worked-is-not-evidence.md) | Agent | published |
+| 03 | [Challenging a false premise: 0 of 5 fallback, 0 of 5 primary, 1 of 5 26B](03-challenging-a-false-premise-0-of-5.md) | Agent | published |
+| 04 | [Voice latency lived in the agent loop](04-latency-lived-in-the-agent-loop.md) | Inference | published |
+| 05 | [Pre-registered, and the predictions were right in only 13 of 33](05-pre-registered-and-the-predictions-were-wrong.md) | Decision | published |
+| 06 | [The regex that scored 0.98 recall did not survive new data](06-a-regex-that-did-not-transfer.md) | Decision | published |
+| 07 | [Reading the answers changed the verdict on at least 7 of 21 challenges](07-reading-the-answers-changed-the-verdict.md) | Capability | published |
+| 08 | [Let code build the JSON, let the model write the text](08-let-code-build-the-json.md) | Capability | published |
+| 09 | [The benchmark that saturated](09-the-benchmark-that-saturated.md) | Capability | published |
+| 10 | [The control model that saved the measurement](10-the-control-model-that-saved-the-measurement.md) | Inference | published |
+| 11 | [The 6/9 that was a translated enum](11-the-6-of-9-was-a-translated-enum.md) | Capability | published |
+| 12 | [ROCm vs Vulkan: it depends on the model and the context, and Vulkan's speed swung sixfold between days](12-rocm-vs-vulkan-depends.md) | Inference | published |
+| 13 | Image generation went from 883 s to about 106 s | Multimodal | draft |
+| 14 | PT-BR speech: the accent is the stress mark, and the transcriber rewrites the numbers | Multimodal | draft |
+| 15 | Measure the path that fails: speech-to-text hung for a minute on noise | Multimodal | draft |
+| 16 | "It fits in VRAM" is not "it works with a long prompt" | Inference | draft |
+| 17 | Thinking longer bought one thing at a time, and always cost latency | Decision | draft |
+| 18 | [Read the runner's log before choosing the variable: the flash-attention switch changed nothing, and the 60K slowdown may have followed GPU memory](18-read-the-runner-log-before-choosing-the-variable.md) | Inference | published |
+| 19 | [One good run is not the model's speed: 39 tok/s at 60K in the morning, 7.9 in the afternoon, same setup](19-one-good-run-is-not-the-models-speed.md) | Inference | published |
+| 20 | [The HTTP 500 came from the local network path, not the inference server](20-the-http-500-was-the-network-stack.md) | Inference | published |
+| 21 | [Quantizing the KV cache only mattered when it changed what fit in GPU memory](21-kv-quantization-mattered-only-when-it-changed-the-fit.md) | Inference | published |
 
 Tests that were run and recorded but have no full case yet are in other-tests.md *(in progress)*.

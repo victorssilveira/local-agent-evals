@@ -95,6 +95,7 @@ Does the evidence support the claim?
 | 69 | **A fix that changes one number and breaks another** | A style instruction raised one decision metric and lowered another. | Evaluate per task, not in aggregate. | 05 |
 | 70 | **Combine according to the asymmetry of the error** | 'Either' when the costly error is letting something pass; 'both' when it is acting wrongly. | Choose the combination from the cost of each error. | 05 |
 | 71 | **Synthetic data hides the real problem** | 41% of the voice history was echo and 28% of one tool's error flags were wrong; both appeared only with real data. | Include anonymized real data before concluding. | 05 |
+| 109 | **An empty answer counted as forgetting** | In a needle-in-context test, every miss was an empty answer after the reasoning used the whole output budget, not a wrong fact. Counted as recall failures, they would have blamed the cache quantization. | Classify misses as wrong, empty or cut off; record the reasoning length and finish reason; retry the empty ones with a larger budget as a separate measurement. | 21 |
 
 ## System, not model
 
