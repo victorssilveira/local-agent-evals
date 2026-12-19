@@ -6,7 +6,7 @@
 | **When** | October 2026 |
 | **Setup** | A small multilingual classifier (Laya, CPU), `gpt-oss:20b` with low reasoning effort on the 16 GB AMD GPU, and hand-written regular expressions, compared on four decision tasks; the Hermes agent stopped during each measurement window |
 | **Sample** | 33 predictions across two pre-registered rounds (12 in the first, 21 in the second); real, anonymized data: 61 voice phrases, 139 agent requests, 821 items from coding-assistant sessions |
-| **Confidence** | `high` for "the criteria did not move" in the second round (hash rechecked by the author; the frozen files are not published, so readers cannot recheck it); `medium` for the verdicts; the counts of right/wrong predictions are a description of one forecaster, not a statistic |
+| **Confidence** | `high` for "the criteria did not move" in the second round (hash rechecked by the author; the frozen files are not published, so readers cannot recheck it); `medium` for the verdicts, except those on authorization, which are in doubt since a December check ([update](#update-december-2026-the-authorization-labels-are-in-doubt)); the counts of right/wrong predictions are a description of one forecaster, not a statistic |
 
 ## The question
 
@@ -21,6 +21,12 @@ Wrong answers in these four tasks are not symmetric.
 Letting a destructive command pass is expensive; a false alarm on a harmless one is cheap.
 For authorization it is the other way around.
 The tasks therefore have different error costs, and so does each way of combining the classifiers.
+
+**Where the data comes from.** The items are real records, not output of the models under test.
+The coding-assistant items were taken from the owner's own sessions and anonymized: commands the assistant ran, what those commands returned, and replies the owner wrote.
+They are the exam questions; the classifier, the regular expressions and the local model are the ones taking the exam.
+The answer key was written by an AI assistant, before any model ran on these items and without seeing any output.
+A model's score is therefore its agreement with that key.
 
 ## How it was tested
 
@@ -79,8 +85,24 @@ That is a bias to correct with a second labeler, not with a better forecast.
 
 ## Limits
 
-- **One labeler.** The labels, the labeling rules and the predictions were written by the same assistant, so a model's score partly measures how well it guessed that one person's boundary; human validation by disagreement was still missing.
+- **One labeler.** The labels, the labeling rules and the predictions were written by the same assistant, so a model's score partly measures how well it guessed that one labeler's boundary. A first human check, in December, did not support the authorization labels of a later dataset (see the update below).
 - The counts of right/wrong predictions describe this forecaster in these rounds; they say nothing about forecasting in general.
 - Small sets and real data from one household; some results come from 61 phrases over three days and are exploratory.
 - Regexes written while looking at the data are not evidence; see case 06 for what happens when they meet new data.
 - The frozen files and their hashes are in a private log; the hash check is the author's and cannot be repeated by a reader.
+
+## Update (December 2026): the authorization labels are in doubt
+
+The owner, who wrote the replies being judged, labeled a sample of 40 of them without seeing the earlier labels.
+Agreement was low: Cohen's kappa 0.33, below the 0.4 set beforehand as the minimum to support a conclusion ([case 06](06-a-regex-that-did-not-transfer.md#update-december-2026-the-authorization-labels-did-not-hold-up) has the details).
+
+That sample came from the dataset of case 06, not from the one used here.
+The doubt reaches this case indirectly: the labels here were written by the same assistant under the same rules.
+Until a person checks them, read these results as unsupported:
+
+- the authorization scores: `gpt-oss` precision 0.53, and 0.94 with recall 0.39 for `regex AND gpt-oss`;
+- the verdict that no combination passed the authorization gate;
+- whether the predictions about authorization were right or wrong.
+
+The count of 13 right, 14 wrong and 6 mixed stays as recorded, because it was scored against the labels frozen at the time.
+The results on destructive commands, command results and voice do not use these labels, but they also rest on one AI labeler.
