@@ -32,6 +32,7 @@ A number without them cannot be compared with the next one.
 | Runtime and its version | The runtime changed between runs without anyone noticing what had been measured where |
 | Backend and GPU, host | The same model gave opposite results on two backends |
 | Context **allocated** and context **filled** | Two different variables: one costs memory, the other costs speed |
+| Where the weights and tables were placed (from the load log) | 'On the CPU' can mean compute, or a lookup table read from disk |
 | Reasoning on or off, and effort | A reasoning model spends its budget thinking; a low token limit looks like an empty answer |
 | Temperature and who chose it | A harness default had decided the experiment without anyone choosing it |
 | Cold or warm (disk cache, loaded model) | A cold start made one step six times slower |
