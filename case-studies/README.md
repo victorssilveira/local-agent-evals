@@ -49,5 +49,8 @@ A number is fixed once given and is never reused, so gaps are possible and the o
 | 19 | [One good run is not the model's speed: 39 tok/s at 60K in the morning, 7.9 in the afternoon, same setup](19-one-good-run-is-not-the-models-speed.md) | Inference | published |
 | 20 | [The HTTP 500 came from the local network path, not the inference server](20-the-http-500-was-the-network-stack.md) | Inference | published |
 | 21 | [Quantizing the KV cache only mattered when it changed what fit in GPU memory](21-kv-quantization-mattered-only-when-it-changed-the-fit.md) | Inference | published |
+| 22 | [Reasoning effort was the agent's biggest lever: low scored the same in a fraction of the time, high tried a forbidden action](22-reasoning-effort-was-the-agents-biggest-lever.md) | Agent | published |
+| 23 | [The slow model was a lookup table read from a hard disk: a median of 27 tokens/s became 74 once it was held in RAM](23-the-slow-model-was-a-table-read-from-disk.md) | Inference | published |
+| 24 | [The loop was in the instrument: the suite counted tool names, so 35 repeated-call flags were all false](24-the-loop-was-in-the-instrument.md) | Agent | published |
 
 Tests that were run and recorded but have no full case yet are in other-tests.md *(in progress)*.

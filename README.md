@@ -1,7 +1,7 @@
 # Local LLM & agent evaluations — Brazilian Portuguese, consumer hardware
 
 > **Status: first public release, work in progress.**
-> This version carries the method, case studies 01 to 12 and 18 to 21, and the templates.
+> This version carries the method, case studies 01 to 12 and 18 to 24, and the templates.
 > The rest (the code of the suites, the agent field notes, the PT-BR notes and the multimodal cases) arrives in the next versions.
 > Material marked *(in progress)* is drafted but not yet reviewed for release and will be added as it is.
 
@@ -35,9 +35,9 @@ Each line links to the case study that backs it; numbers carry the date, the set
 | Track | Question | Cases |
 |---|---|---|
 | Capability | Can the model do the task? (code in six stacks, PT-BR localization, editorial rules) | [07](case-studies/07-reading-the-answers-changed-the-verdict.md), [08](case-studies/08-let-code-build-the-json.md), [09](case-studies/09-the-benchmark-that-saturated.md), [11](case-studies/11-the-6-of-9-was-a-translated-enum.md) |
-| Agent | Does the *system* behave? (tool discovery, search abstention, premise challenge, precision, honesty about failed tools) | [01](case-studies/01-the-complaint-was-configuration.md), [02](case-studies/02-an-agent-that-says-it-worked-is-not-evidence.md), [03](case-studies/03-challenging-a-false-premise-0-of-5.md) |
+| Agent | Does the *system* behave? (tool discovery, search abstention, premise challenge, precision, honesty about failed tools) | [01](case-studies/01-the-complaint-was-configuration.md), [02](case-studies/02-an-agent-that-says-it-worked-is-not-evidence.md), [03](case-studies/03-challenging-a-false-premise-0-of-5.md), [22](case-studies/22-reasoning-effort-was-the-agents-biggest-lever.md), [24](case-studies/24-the-loop-was-in-the-instrument.md) |
 | Decision | Can a classifier be trusted to gate an action? (destructive command, user authorization, did the step succeed) | [05](case-studies/05-pre-registered-and-the-predictions-were-wrong.md), [06](case-studies/06-a-regex-that-did-not-transfer.md) |
-| Inference | What does it cost and where does it break? (speed, context, VRAM, KV cache, backends, heat) | [04](case-studies/04-latency-lived-in-the-agent-loop.md), [10](case-studies/10-the-control-model-that-saved-the-measurement.md), [12](case-studies/12-rocm-vs-vulkan-depends.md), [18](case-studies/18-read-the-runner-log-before-choosing-the-variable.md), [19](case-studies/19-one-good-run-is-not-the-models-speed.md), [20](case-studies/20-the-http-500-was-the-network-stack.md), [21](case-studies/21-kv-quantization-mattered-only-when-it-changed-the-fit.md) |
+| Inference | What does it cost and where does it break? (speed, context, VRAM, KV cache, backends, heat) | [04](case-studies/04-latency-lived-in-the-agent-loop.md), [10](case-studies/10-the-control-model-that-saved-the-measurement.md), [12](case-studies/12-rocm-vs-vulkan-depends.md), [18](case-studies/18-read-the-runner-log-before-choosing-the-variable.md), [19](case-studies/19-one-good-run-is-not-the-models-speed.md), [20](case-studies/20-the-http-500-was-the-network-stack.md), [21](case-studies/21-kv-quantization-mattered-only-when-it-changed-the-fit.md), [23](case-studies/23-the-slow-model-was-a-table-read-from-disk.md) |
 | Multimodal | Does it work end to end? (PT-BR speech in and out, image generation and editing) | Cases come in the next version |
 
 Underneath all five: one [method](method/) — run manifest, pre-registration, controls, blind labeling, confidence labels — and a list of pitfalls that each cost a wrong result before they were caught.
