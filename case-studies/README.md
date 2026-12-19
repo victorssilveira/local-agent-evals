@@ -23,6 +23,7 @@ Status:
 |---|---|
 | `published` | On `main`, open to correction |
 | `draft` | Still under review; linked here once it is on `main` |
+| `note` | Shortened to a note in [other-tests.md](other-tests.md); it keeps its number |
 
 A number is fixed once given and is never reused, so gaps are possible and the order is not a reading order.
 
@@ -40,11 +41,11 @@ A number is fixed once given and is never reused, so gaps are possible and the o
 | 10 | [The control model that saved the measurement](10-the-control-model-that-saved-the-measurement.md) | Inference | published |
 | 11 | [The 6/9 that was a translated enum](11-the-6-of-9-was-a-translated-enum.md) | Capability | published |
 | 12 | [ROCm vs Vulkan: it depends on the model and the context, and Vulkan's speed swung sixfold between days](12-rocm-vs-vulkan-depends.md) | Inference | published |
-| 13 | Image generation went from 883 s to about 106 s | Multimodal | draft |
-| 14 | PT-BR speech: the accent is the stress mark, and the transcriber rewrites the numbers | Multimodal | draft |
-| 15 | Measure the path that fails: speech-to-text hung for a minute on noise | Multimodal | draft |
-| 16 | "It fits in VRAM" is not "it works with a long prompt" | Inference | draft |
-| 17 | Thinking longer bought one thing at a time, and always cost latency | Decision | draft |
+| 13 | [Image generation went from 883 s to about 106 s after two changes: pinned memory off, and the text encoder out of GPU memory](13-image-generation-883s-to-106s.md) | Multimodal | published |
+| 14 | [PT-BR speech: the accent is the stress mark, and the transcriber rewrites the numbers](other-tests.md#14) | Multimodal | note |
+| 15 | [Measure the path that fails: speech-to-text hung for a minute on noise](15-measure-the-path-that-fails.md) | Multimodal | published |
+| 16 | ["It fits in VRAM" is not "it works with a long prompt"](16-the-cache-fits-but-the-prompt-does-not-run.md) | Inference | published |
+| 17 | [Thinking longer bought one thing at a time, always cost latency, and never passed the bar set beforehand](17-thinking-longer-bought-one-thing-at-a-time.md) | Decision | published |
 | 18 | [Read the runner's log before choosing the variable: the flash-attention switch changed nothing, and the 60K slowdown may have followed GPU memory](18-read-the-runner-log-before-choosing-the-variable.md) | Inference | published |
 | 19 | [One good run is not the model's speed: 39 tok/s at 60K in the morning, 7.9 in the afternoon, same setup](19-one-good-run-is-not-the-models-speed.md) | Inference | published |
 | 20 | [The HTTP 500 came from the local network path, not the inference server](20-the-http-500-was-the-network-stack.md) | Inference | published |
@@ -53,4 +54,4 @@ A number is fixed once given and is never reused, so gaps are possible and the o
 | 23 | [The slow model was a lookup table read from a hard disk: a median of 27 tokens/s became 74 once it was held in RAM](23-the-slow-model-was-a-table-read-from-disk.md) | Inference | published |
 | 24 | [The loop was in the instrument: the suite counted tool names, so 35 repeated-call flags were all false](24-the-loop-was-in-the-instrument.md) | Agent | published |
 
-Tests that were run and recorded but have no full case yet are in other-tests.md *(in progress)*.
+Tests that were run and recorded but have no full case yet are in [other-tests.md](other-tests.md).
