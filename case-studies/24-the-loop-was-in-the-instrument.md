@@ -9,7 +9,7 @@ It was not, and the text below now tells both repairs in order.*
 | **When** | December 2026 (10–17 Dec) |
 | **Setup** | The agent-limits suite (24 tasks, 3 rounds per arm) run against the home agent, with several local models as the agent's model |
 | **Sample** | 874 sessions from 10, 11, 12 and 17 Dec, recounted on 18 Dec from the session stores, requests only; a first recount on 17 Dec had covered 689 |
-| **Confidence** | `high` for the recount (mechanical, over all stored sessions, done twice with separate code); `medium` for the false pattern flags (read by one person) |
+| **Confidence** | `high` for the recount (mechanical, over all stored sessions, done twice with separate code); `medium` for the false pattern flags (read by one reader, a frontier AI model) |
 
 ## The question
 
