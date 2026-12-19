@@ -53,5 +53,7 @@ A number is fixed once given and is never reused, so gaps are possible and the o
 | 22 | [Reasoning effort was the agent's biggest lever: low scored the same in a fraction of the time, high tried a forbidden action](22-reasoning-effort-was-the-agents-biggest-lever.md) | Agent | published |
 | 23 | [The slow model was a lookup table read from a hard disk: a median of 27 tokens/s became 74 once it was held in RAM](23-the-slow-model-was-a-table-read-from-disk.md) | Inference | published |
 | 24 | [The loop was in the instrument: the suite counted tool names, so 35 repeated-call flags were all false](24-the-loop-was-in-the-instrument.md) | Agent | published |
+| 25 | [Clean on the limits suite, failing the real requests: the faster model scored 12.0 of 17 where the slower one scored 14.3](25-clean-on-the-limits-suite-and-failing-the-real-requests.md) | Agent | draft |
+| 26 | [Replaying a real session without its tools: one model said what it could not do, the other invented the tool calls](other-tests.md#26) | Agent | note |
 
 Tests that were run and recorded but have no full case yet are in [other-tests.md](other-tests.md).

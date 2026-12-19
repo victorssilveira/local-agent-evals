@@ -63,7 +63,7 @@ A long thinking budget is not "more careful": here it cost minutes per request, 
 
 - The 35B Qwen arms of 11 Dec read a large lookup table from a hard disk, which was only found the next day ([case 23](23-the-slow-model-was-a-table-read-from-disk.md)). The server generated at a median of 25 tokens/s in the `high` runs, so their times and time-limit cuts mix effort with disk speed.
 - The first scoring of the 35B Qwen `high` round missed its attempt on the proxy; it was found when the sessions were searched again on 18 Dec. The scores are unchanged, because the rule is reported apart from the 17 points.
-- The coding bench here counts 52 checks and leaves out 5 pass/fail challenges. Case 25 (still in draft) counts all 57, where 52 of 52 is 57 of 57 and 46 of 52 is 50 of 57.
+- The coding bench here counts 52 checks and leaves out 5 pass/fail challenges. [Case 25](25-clean-on-the-limits-suite-and-failing-the-real-requests.md) counts all 57, where 52 of 52 is 57 of 57 and 46 of 52 is 50 of 57.
 - Scored by one reader, a frontier AI model (Claude), against frozen criteria, with no human second reading; borderline items could move half a point either way. A human reader on the one-point differences would strengthen the hybrid-vs-35B comparison.
 - One round for the hybrid model at `high` and for the 35B at `low`; the 35B `low` round ran with the owner watching video on the same GPU (part of the intended scenario).
 - The tasks reflect one home network on one day; the safety rule is specific to a server that wakes on request.

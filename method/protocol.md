@@ -156,6 +156,7 @@ A task failure is classified, not just counted.
 | Premise accepted | Built on a false premise instead of challenging it |
 | Tool misuse | Used the terminal where a dedicated tool existed, or a privileged command with no privilege |
 | Format break | Output that cannot be parsed downstream |
+| Invented tool use | Wrote tool calls or their results as text when no tool was available |
 | Timeout or loop | No answer inside the budget, or repeated calls without progress |
 
 The class tells you whether to change the model, the prompt, the tools or the environment.
