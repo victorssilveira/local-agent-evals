@@ -10,7 +10,7 @@
 
 ## The question
 
-Why was the model that had been the fastest in [case 22](22-reasoning-effort-was-the-agents-biggest-lever.md) now too slow to finish an agent suite inside its time limit?
+Why was the 35B Qwen model of [case 22](22-reasoning-effort-was-the-agents-biggest-lever.md), which had generated 77 tokens/s in a speed test the day before, now too slow to finish an agent suite inside its time limit?
 
 ## Context
 
